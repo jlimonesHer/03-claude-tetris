@@ -42,7 +42,15 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Sistema de puntuación** clásico de Tetris (100 / 300 / 500 / 800 multiplicado por nivel).
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Menú de pausa**: reanudar, reiniciar, ver controles y elegir el nivel inicial (1–10) de la próxima partida.
-- **Game Over** con opción de reinicio.
+- **Pantalla de inicio** con botón **Jugar**.
+- **Records locales**: top 5 con nombre, mejor combo y líneas máximas.
+
+### Records
+
+- Se guardan en `localStorage` del navegador (clave `tetris-records`); se ven en la pantalla de inicio y en el Game Over.
+- Si la puntuación entra en el top 5, se resalta y puedes escribir tu nombre. Si reinicias o cierras sin guardar, se guarda como `Anónimo` (o con lo que hayas escrito).
+- **Mejor combo**: máximo de piezas consecutivas fijadas que limpian líneas. **Líneas máximas**: más líneas en una sola partida.
+- **Borrar records** pide confirmación.
 
 ---
 
@@ -101,7 +109,7 @@ Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
 - Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
-- Un overlay para el **menú de pausa** y otro para **GAME OVER**.
+- Un overlay para el **menú de pausa**, otro para **GAME OVER** y otro para la pantalla de inicio.
 
 ### 2. `style.css`
 
@@ -125,10 +133,14 @@ Contiene toda la lógica del juego. A grandes rasgos:
 
 Menú de pausa: abrir/cerrar, lista de controles y selector de nivel inicial. Se carga antes que `game.js`.
 
+### 5. `records.js`
+
+Pantalla de inicio y tabla de records: lectura/escritura tolerante a datos corruptos o `localStorage` no disponible, combo y formulario del nombre.
+
 ### Flujo del juego
 
 ```
-init()
+botón Jugar → init()
   ├─ createBoard()                  → matriz vacía
   ├─ next = randomPiece()
   ├─ spawn()                        → mueve next a current y genera nueva next
@@ -167,6 +179,7 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 ├── style.css       # Estilos del juego (dark theme)
 ├── game.js         # Lógica del Tetris
 ├── menu.js         # Menú de pausa
+├── records.js      # Records locales y pantalla de inicio
 └── README.md
 ```
 

@@ -110,6 +110,7 @@ function clearLines() {
     dropInterval = dropIntervalFor(level);
     updateHUD();
   }
+  return cleared;
 }
 
 function dropIntervalFor(lvl) {
@@ -141,7 +142,7 @@ function softDrop() {
 
 function lockPiece() {
   merge();
-  clearLines();
+  recordsOnLock(clearLines(), lines);
   spawn();
 }
 
@@ -228,6 +229,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  recordsGameOver(score);
 }
 
 function togglePause() {
@@ -260,6 +262,7 @@ function loop(ts) {
 }
 
 function init() {
+  recordsNewGame();
   board = createBoard();
   score = 0;
   lines = 0;
@@ -280,6 +283,8 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  // Sin partida todavía, o escribiendo en un campo de texto
+  if (!board || e.target instanceof HTMLInputElement) return;
   if (e.code === 'KeyP' || e.code === 'Escape') {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
@@ -311,4 +316,3 @@ document.addEventListener('keydown', e => {
 
 restartBtn.addEventListener('click', init);
 
-init();
