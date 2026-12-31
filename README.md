@@ -44,6 +44,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Menú de pausa**: reanudar, reiniciar, ver controles y elegir el nivel inicial (1–10) de la próxima partida.
 - **Pantalla de inicio** con botón **Jugar**.
 - **Records locales**: top 5 con nombre, mejor combo y líneas máximas.
+- **Skins** seleccionables desde el panel: Retro, Neon, Pastel y Pixel art. El cambio es inmediato y la preferencia se guarda en `localStorage`.
 
 ### Records
 
@@ -137,6 +138,10 @@ Menú de pausa: abrir/cerrar, lista de controles y selector de nivel inicial. Se
 
 Pantalla de inicio y tabla de records: lectura/escritura tolerante a datos corruptos o `localStorage` no disponible, combo y formulario del nombre.
 
+### 6. `skins.js`
+
+Define los temas visuales (`SKINS`): paleta, fondo, color de rejilla y función `drawBlock` de cada uno. Se carga antes que `game.js`, aplica el skin guardado y gestiona el selector. Para añadir un skin: nueva entrada en `SKINS`, su `<option>` en `index.html` y, opcionalmente, estilos `body[data-skin="..."]` en `style.css`.
+
 ### Flujo del juego
 
 ```
@@ -180,6 +185,7 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 ├── game.js         # Lógica del Tetris
 ├── menu.js         # Menú de pausa
 ├── records.js      # Records locales y pantalla de inicio
+├── skins.js        # Temas visuales y selector
 └── README.md
 ```
 
@@ -187,14 +193,14 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 
 ## Personalización
 
-Algunos parámetros fáciles de tunear en `game.js`:
+Algunos parámetros fáciles de tunear en `game.js` (salvo `SKINS`):
 
 | Constante      | Significado                              | Por defecto           |
 | -------------- | ---------------------------------------- | --------------------- |
 | `COLS`         | Columnas del tablero                     | `10`                  |
 | `ROWS`         | Filas del tablero                        | `20`                  |
 | `BLOCK`        | Tamaño en píxeles de cada celda          | `30`                  |
-| `COLORS`       | Paleta de colores por tipo de pieza      | 7 colores             |
+| `SKINS`        | Temas visuales y paletas (`skins.js`)    | 4 skins               |
 | `LINE_SCORES`  | Puntos por 1, 2, 3 o 4 líneas eliminadas | `[0,100,300,500,800]` |
 | `dropIntervalFor()` | Velocidad de caída en ms según nivel | `1000` en nivel 1     |
 
