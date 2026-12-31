@@ -150,3 +150,37 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Skins ---- */
+#skin-select {
+  background: #22223a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+body[data-skin="neon"] { background: #000; }
+body[data-skin="neon"] #board,
+body[data-skin="neon"] #next-canvas { border-color: #00f0ff; box-shadow: 0 0 18px rgba(0, 240, 255, 0.45); }
+body[data-skin="neon"] .value { color: #00f0ff; text-shadow: 0 0 8px #00f0ff; }
+body[data-skin="neon"] .label { color: #d400ff; text-shadow: 0 0 6px #d400ff; }
+
+body[data-skin="pastel"] { background: #24212f; }
+body[data-skin="pastel"] #board,
+body[data-skin="pastel"] #next-canvas { border-color: #d9b8ee; border-radius: 12px; }
+body[data-skin="pastel"] .value { color: #b9c2f0; }
+body[data-skin="pastel"] .label { color: #d9b8ee; }
+body[data-skin="pastel"] #skin-select { border-radius: 10px; }
+
+body[data-skin="pixel"] { font-family: 'Courier New', Courier, monospace; }
+body[data-skin="pixel"] #board,
+body[data-skin="pixel"] #next-canvas { border: 4px solid #4a5ab8; border-radius: 0; }
+body[data-skin="pixel"] .value { color: #e8b820; text-shadow: 2px 2px 0 #000; }
+body[data-skin="pixel"] #skin-select { border-radius: 0; }
+
+/* Por encima del overlay: permite cambiar de skin en pausa o game over. */
+#skin-select { position: relative; z-index: 1; }
